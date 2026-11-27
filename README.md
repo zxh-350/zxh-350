@@ -1,8 +1,24 @@
-# zxh_fries
+<p align="center">
+  <img src="./assets/fries-card.png" width="132" alt="薯条 mascot" />
+</p>
 
-计算机科学与技术，大二。算法题的错误复盘，以及几个自己会用的工具。
+<h3 align="center">zxh_fries</h3>
 
-站点：**[zxh-350.github.io/my-portfolio](https://zxh-350.github.io/my-portfolio/)**
+<p align="center">
+  计算机科学与技术 · 大二<br />
+  算法题的错误复盘，和几个自己会用的工具。都以能跑、有测试、局限写清楚为准。
+</p>
+
+<p align="center">
+  <a href="https://zxh-350.github.io/my-portfolio/">站点</a> ·
+  <a href="https://zxh-350.github.io/my-portfolio/projects/">作品</a> ·
+  <a href="https://zxh-350.github.io/my-portfolio/notes/">笔记</a> ·
+  <a href="https://github.com/zxh-350?tab=repositories">仓库</a>
+</p>
+
+<p align="center">
+  <img src="./assets/card-dark.svg" width="88%" alt="zxh_fries：计算机科学与技术大二；在写并发组件的测试与基准、算法复盘；项目 cpp-thread-pool / algo-lens / ci-pi-demo；5 篇笔记" />
+</p>
 
 ## 作品
 
@@ -14,16 +30,18 @@
 
 ## 最近的复盘
 
-- [车站分级：暴力 80 分 → 常数优化通过 → 虚拟站点](https://zxh-350.github.io/my-portfolio/notes/20261018-station-grading-virtual-node/)
-- [把 n(n+1)/2 个数全存下来：一次 MLE 的复盘](https://zxh-350.github.io/my-portfolio/notes/20261017-mle-prefix-sums-review/)
-- [Dijkstra 出堆时忘了判过期](https://zxh-350.github.io/my-portfolio/notes/dijkstra-stale-heap-entry/)
+| 日期 | 题目 | 一句话 |
+| --- | --- | --- |
+| 2026-10-18 | [车站分级](https://zxh-350.github.io/my-portfolio/notes/20261018-station-grading-virtual-node/) | 嵌套建边 2.5 亿条边上 MLE；先压常数通过，再上虚拟站点降到 200 万 |
+| 2026-10-17 | [一次 MLE 的复盘](https://zxh-350.github.io/my-portfolio/notes/20261017-mle-prefix-sums-review/) | 把 n(n+1)/2 个数真的开成数组，n=2e5 时要 160 GB |
+| 2026-02-02 | [Dijkstra 过期堆记录](https://zxh-350.github.io/my-portfolio/notes/dijkstra-stale-heap-entry/) | 惰性删除的堆里躺着过期状态，弹出时不核对就拿来松弛 |
 
-其余在站点 [笔记列表](https://zxh-350.github.io/my-portfolio/notes/)。
+[全部 5 篇 →](https://zxh-350.github.io/my-portfolio/notes/)
+
+## 用的
+
+`C++17` · `TypeScript` · `Python` · `Astro` / `Tailwind CSS`
 
 ## 在写
 
 并发组件的边界用例；算法复盘按题补，不保证频率。
-
-## 用的
-
-C++17 · TypeScript · Python · Astro / Tailwind
