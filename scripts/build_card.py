@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """生成主页卡片 SVG（深浅两套，柔和的暖色调，不是纯黑终端）。
 
 设计取向：
@@ -18,14 +18,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HERE = ROOT / "scripts"
 ASSETS = ROOT / "assets"
 
-PIX = json.loads((HERE / "pixels-fries.json").read_text(encoding="utf-8"))
+VEC = json.loads((HERE / "fries-paths.json").read_text(encoding="utf-8"))
 STATS = json.loads((HERE / "stats.json").read_text(encoding="utf-8"))
 
 FONT = "P"
 MARGIN = 40
 W = 1000
 ART = 420
-CELL = ART / PIX["cells"]
 ART_X, ART_Y = MARGIN, 108
 INFO_X = ART_X + ART + 56
 INFO_Y, INFO_STEP = 116, 26
@@ -40,7 +39,7 @@ THEMES = {
     "light": {
         "bg1": "#fffdf9", "bg2": "#fdf3e6", "border": "#ecdfcd",
         "title": "#9b9084", "dot": ["#f3b6b0", "#f3d193", "#a9cfa4"],
-        "art_bg": "#fdf0df", "art_border": "#f3e4d1",
+        "art_bg": "#fdf6ec", "art_border": "#f2e6d6",
         "text": "#4a4440", "muted": "#9d9287", "accent": "#b5622f",
         "rule": "#e8dccc", "swatch": ["#f5cf72", "#eec24f", "#ef9a61",
                                        "#f0a8ad", "#df848d", "#f6e7cf"],
@@ -49,7 +48,7 @@ THEMES = {
     "dark": {
         "bg1": "#1d1c22", "bg2": "#242129", "border": "#39343f",
         "title": "#a9a2b3", "dot": ["#a87e7c", "#a68f68", "#7f9a7c"],
-        "art_bg": "#2a2630", "art_border": "#39333f",
+        "art_bg": "#fdf6ec", "art_border": "#e9dccb",
         "text": "#ece6de", "muted": "#a49dad", "accent": "#f2a273",
         "rule": "#37323d", "swatch": ["#f5cf72", "#eec24f", "#ef9a61",
                                        "#f0a8ad", "#df848d", "#4a424f"],
@@ -70,25 +69,13 @@ def font_face(weight, path):
             f"src:url(data:font/woff2;base64,{data}) format('woff2')}}")
 
 
-def art_rects():
-    parts = []
-    for r, row in enumerate(PIX["lines"]):
-        c = 0
-        while c < len(row):
-            color = row[c]
-            if not color:
-                c += 1
-                continue
-            start = c
-            while c < len(row) and row[c] == color:
-                c += 1
-            run = c - start
-            x = round(ART_X + start * CELL, 2)
-            y = round(ART_Y + r * CELL, 2)
-            w = round(run * CELL + 0.35, 2)
-            h = round(CELL + 0.35, 2)
-            parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>')
-    return parts
+def art_paths():
+    """矢量形象：整段内嵌成嵌套 svg，保留 vtracer 自己的变换（含 Y 翻转）。"""
+    return [
+        f'<svg x="{ART_X}" y="{ART_Y}" width="{ART}" height="{ART}" '
+        f'viewBox="{VEC["viewBox"]}" preserveAspectRatio="xMidYMid meet">'
+        f'{VEC["inner"]}</svg>'
+    ]
 
 
 def build(theme_name, font_css):
@@ -122,7 +109,7 @@ def build(theme_name, font_css):
     out.append(f'<rect x="{ART_X - 16}" y="{ART_Y - 16}" width="{ART + 32}" '
                f'height="{ART + 32}" rx="20" fill="{t["art_bg"]}" '
                f'stroke="{t["art_border"]}"/>')
-    out.extend(art_rects())
+    out.extend(art_paths())
 
     # 信息栏
     out.append(f'<text x="{INFO_X}" y="{INFO_Y}" font-family="{FONT}" font-size="16" '

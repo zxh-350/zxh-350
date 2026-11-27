@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add scripts/stats.json scripts/pixels-fries.json assets/card-light.svg assets/card-dark.svg
+          git add scripts/stats.json scripts/fries-paths.json assets/card-light.svg assets/card-dark.svg
           if git diff --cached --quiet; then
             echo '没有变化，跳过提交'
           else
