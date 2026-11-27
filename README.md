@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="./assets/fries-card.png" width="132" alt="薯条 mascot" />
 </p>
 
@@ -24,6 +24,7 @@
 
 | 项目 | 做什么 | 可核对的部分 |
 | --- | --- | --- |
+| [并发实验：从崩溃到 97% CPU](https://zxh-350.github.io/my-portfolio/projects/concurrency-lab/) | 两个线程共享一个 deque 的逐步实验；报错原文与采样数据都留着 | 8 次跑崩 6 次 · TSan 12 条警告 → 0 条 · 忙等线程 CPU 97.5% |
 | [C++17 线程池与阻塞队列](https://zxh-350.github.io/my-portfolio/projects/cpp-thread-pool/) | 有界阻塞队列 + 由它搭出的线程池；锁、条件变量手写 | 10 组单元测试 · ThreadSanitizer 无报告 · 10000 任务 / 16 线程 15.29x |
 | [销量回归与预测区间](https://zxh-350.github.io/my-portfolio/projects/ci-pi-demo/) | 40 商品 × 26 周面板回归；CI 与 PI 分开算 | CI 宽 11.25 · PI 宽 148.24 · 残差诊断三联图 |
 | [AlgoLens](https://zxh-350.github.io/my-portfolio/projects/algo-lens/) | 对拍反例的步进演示；违规由事件数据算出 | 5 类事件 · 28 步 trace · 4 次违规定位到具体步 |
