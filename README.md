@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/card-dark.svg" width="88%" alt="zxh_fries：计算机科学与技术大二；在写并发组件的测试与基准、算法复盘；项目 cpp-thread-pool / algo-lens / ci-pi-demo；5 篇笔记" />
+  <img src="./assets/card-dark.svg" width="88%" alt="zxh_fries：计算机科学与技术大二；在写并发实验的记录与复现、算法复盘；项目 concurrency-lab / cpp-thread-pool / algo-lens / ci-pi-demo；5 篇笔记" />
 </p>
 
 ## 作品
