@@ -1,4 +1,4 @@
-"""把像素格组合成一张干净的透明 PNG / 头像 PNG。
+﻿"""把像素格组合成一张干净的透明 PNG / 头像 PNG。
 
 不用把 512 的原图放大（会糊），而是用 scripts/pixels-fries.json 的色格直接画：
 每格 4px，边缘干净，缩小后也清楚。
@@ -37,7 +37,7 @@ pad = 34
 card = Image.new('RGBA', (AV, AV), (0, 0, 0, 0))
 mask = Image.new('L', (AV, AV), 0)
 ImageDraw.Draw(mask).rounded_rectangle([0, 0, AV - 1, AV - 1], radius=52, fill=255)
-bg = Image.new('RGBA', (AV, AV), (255, 255, 255, 255))
+bg = Image.new('RGBA', (AV, AV), (253, 246, 236, 255))
 card.paste(bg, (0, 0), mask)
 inner = art.resize((AV - pad * 2, AV - pad * 2), Image.NEAREST)
 card.alpha_composite(inner, (pad, pad))

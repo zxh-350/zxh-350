@@ -1,5 +1,8 @@
 ﻿<p align="center">
-  <img src="./assets/card-dark.svg" width="94%" alt="zxh_fries@github — neofetch：像素薯条形象，计算机科学与技术大二，在写并发实验与算法复盘" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-dark.svg" />
+    <img src="./assets/card-light.svg" width="94%" alt="zxh_fries@github — neofetch：像素薯条形象，计算机科学与技术大二，在写并发实验与算法复盘" />
+  </picture>
 </p>
 
 <h3 align="center">zxh_fries</h3>

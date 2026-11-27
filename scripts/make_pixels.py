@@ -59,7 +59,12 @@ for r in range(GRID):
         idx = int(vals[counts.argmax()])
         # 平均色更平滑：用 mean 后吸附到最近调色板
         mask = keep.index(idx) if idx in keep else 0
-        row.append(pal_hex[mask])
+        base = pal_rgb[mask]
+        # 软化：向白色混 22%，并压低饱和度，避免纯色块太跳
+        soft = base * 0.90 + 255.0 * 0.10
+        lum = float(0.299 * soft[0] + 0.587 * soft[1] + 0.114 * soft[2])
+        soft = lum + (soft - lum) * 0.92
+        row.append('#%02x%02x%02x' % tuple(int(round(v)) for v in np.clip(soft, 0, 255)))
     lines.append(row)
 
 data = {'cells': GRID, 'rows': GRID, 'alphaCut': ALPHA_CUT,

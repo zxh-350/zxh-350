@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""生成 GitHub 主页卡片 SVG（对标 nine19een 的 neofetch 卡，形象用细像素块）。
+"""生成主页卡片 SVG（深浅两套，柔和的暖色调，不是纯黑终端）。
 
-要点：
-- 形象由 scripts/pixels-fries.json 的 128×128 色格画成 <rect>，相邻同色横向合并，文件小、边缘干净；
-- 等宽字体以 base64 woff2 内嵌（别人机器上没有该字体会导致错位）；
-- 右侧信息栏、色板、更新时间由脚本计算；
-- 数字来自 scripts/stats.json（update_stats.py 刷新）。
+设计取向：
+- 底色用暖米色/暖炭灰，不再用纯黑 #0d1117，和 GitHub 页面更贴；
+- 圆角加大、分隔线换成 1px 淡线、圆点改成低饱和；
+- 形象后面垫一层同色系的浅色圆角底，让像素块不直接压在背景上；
+- 字体仍内嵌，保证别人的机器上不塌。
 
-输出：assets/card-dark.svg
+输出：assets/card-light.svg（浅色主题）、assets/card-dark.svg（深色主题）
 """
 import base64
 import datetime
@@ -21,24 +21,41 @@ ASSETS = ROOT / "assets"
 PIX = json.loads((HERE / "pixels-fries.json").read_text(encoding="utf-8"))
 STATS = json.loads((HERE / "stats.json").read_text(encoding="utf-8"))
 
-BG, BORDER, MUTED, TEXT, ACCENT = "#0d1117", "#30363d", "#8b949e", "#c9d1d9", "#6ea8fe"
 FONT = "P"
 MARGIN = 40
-
 W = 1000
-ART = 420                                   # 形象绘制边长
-CELL = ART / PIX["cells"]                   # 每格边长（128 格）
-ART_X, ART_Y = MARGIN, 104
-
-INFO_X = ART_X + ART + 58
-INFO_Y, INFO_STEP = 112, 26
-ROW_TOP = INFO_Y + 44
+ART = 420
+CELL = ART / PIX["cells"]
+ART_X, ART_Y = MARGIN, 108
+INFO_X = ART_X + ART + 56
+INFO_Y, INFO_STEP = 116, 26
+ROW_TOP = INFO_Y + 46
 ROWS = 12
 INFO_BOTTOM = ROW_TOP + (ROWS - 1) * INFO_STEP
+PALETTE_Y = ART_Y + ART + 30
+H = int(max(INFO_BOTTOM + 48, PALETTE_Y + 16 + 46, 560))
+RADIUS = 24
 
-PALETTE = ["#ffd86b", "#f7c948", "#f59e0b", "#f79ba7", "#e2718a", "#6ea8fe"]
-PALETTE_Y = ART_Y + ART + 26
-H = int(max(INFO_BOTTOM + 46, PALETTE_Y + 16 + 44, 545))
+THEMES = {
+    "light": {
+        "bg1": "#fffdf9", "bg2": "#fdf3e6", "border": "#ecdfcd",
+        "title": "#9b9084", "dot": ["#f3b6b0", "#f3d193", "#a9cfa4"],
+        "art_bg": "#fdf0df", "art_border": "#f3e4d1",
+        "text": "#4a4440", "muted": "#9d9287", "accent": "#b5622f",
+        "rule": "#e8dccc", "swatch": ["#f5cf72", "#eec24f", "#ef9a61",
+                                       "#f0a8ad", "#df848d", "#f6e7cf"],
+        "updated": "#b3a898",
+    },
+    "dark": {
+        "bg1": "#1d1c22", "bg2": "#242129", "border": "#39343f",
+        "title": "#a9a2b3", "dot": ["#a87e7c", "#a68f68", "#7f9a7c"],
+        "art_bg": "#2a2630", "art_border": "#39333f",
+        "text": "#ece6de", "muted": "#a49dad", "accent": "#f2a273",
+        "rule": "#37323d", "swatch": ["#f5cf72", "#eec24f", "#ef9a61",
+                                       "#f0a8ad", "#df848d", "#4a424f"],
+        "updated": "#8f889a",
+    },
+}
 UPDATED = datetime.date.today().isoformat()
 
 
@@ -54,8 +71,7 @@ def font_face(weight, path):
 
 
 def art_rects():
-    """逐行把同色相邻格合并成一条 rect。"""
-    out = []
+    parts = []
     for r, row in enumerate(PIX["lines"]):
         c = 0
         while c < len(row):
@@ -69,37 +85,50 @@ def art_rects():
             run = c - start
             x = round(ART_X + start * CELL, 2)
             y = round(ART_Y + r * CELL, 2)
-            w = round(run * CELL + 0.35, 2)      # 多叠 0.35px，避免缩放时露缝
+            w = round(run * CELL + 0.35, 2)
             h = round(CELL + 0.35, 2)
-            out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>')
-    return out
+            parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>')
+    return parts
 
 
-def build(font_css):
+def build(theme_name, font_css):
+    t = THEMES[theme_name]
     out = []
     out.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" '
-        f'aria-label="zxh_fries 的 GitHub 卡片：像素薯条形象与个人资料">'
+        f'aria-label="zxh_fries 的主页卡片：像素薯条形象与个人资料">'
     )
     out.append("<title>zxh_fries running neofetch</title>")
     out.append(f"<style>{font_css}</style>")
+    out.append(
+        f'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0" stop-color="{t["bg1"]}"/>'
+        f'<stop offset="1" stop-color="{t["bg2"]}"/></linearGradient></defs>'
+    )
 
-    out.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" '
-               f'fill="{BG}" stroke="{BORDER}"/>')
-    out.append('<circle cx="24" cy="23" r="5.5" fill="#ff5f56"/>')
-    out.append('<circle cx="42" cy="23" r="5.5" fill="#ffbd2e"/>')
-    out.append('<circle cx="60" cy="23" r="5.5" fill="#27c93f"/>')
-    out.append(f'<text x="80" y="28" font-family="{FONT}" font-size="13" fill="{MUTED}">'
-               'zxh_fries@github — neofetch</text>')
-    out.append(f'<line x1="1" y1="46" x2="{W - 1}" y2="46" stroke="#21262d"/>')
+    # 卡片
+    out.append(f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{RADIUS}" '
+               f'fill="url(#bg)" stroke="{t["border"]}" stroke-width="2"/>')
 
+    # 顶部：低饱和圆点 + 标题
+    for i, color in enumerate(t["dot"]):
+        out.append(f'<circle cx="{26 + i * 18}" cy="26" r="5.5" fill="{color}"/>')
+    out.append(f'<text x="86" y="31" font-family="{FONT}" font-size="13" '
+               f'fill="{t["title"]}">zxh_fries@github</text>')
+    out.append(f'<line x1="32" y1="50" x2="{W - 32}" y2="50" stroke="{t["border"]}"/>')
+
+    # 形象底板
+    out.append(f'<rect x="{ART_X - 16}" y="{ART_Y - 16}" width="{ART + 32}" '
+               f'height="{ART + 32}" rx="20" fill="{t["art_bg"]}" '
+               f'stroke="{t["art_border"]}"/>')
     out.extend(art_rects())
 
-    out.append(f'<text x="{INFO_X}" y="{INFO_Y}" font-family="{FONT}" font-size="15" '
-               f'font-weight="600" fill="{ACCENT}">zxh_fries@github</text>')
-    out.append(f'<text x="{INFO_X}" y="{INFO_Y + 17}" font-family="{FONT}" font-size="13" '
-               f'fill="#30363d">{"-" * 30}</text>')
+    # 信息栏
+    out.append(f'<text x="{INFO_X}" y="{INFO_Y}" font-family="{FONT}" font-size="16" '
+               f'font-weight="600" fill="{t["accent"]}">zxh_fries@github</text>')
+    out.append(f'<line x1="{INFO_X}" y1="{INFO_Y + 14}" x2="{INFO_X + 300}" '
+               f'y2="{INFO_Y + 14}" stroke="{t["rule"]}"/>')
 
     rows = [
         ("OS", "计算机科学与技术 · 大二"),
@@ -120,18 +149,19 @@ def build(font_css):
     for key, val in rows:
         if key:
             out.append(f'<text x="{INFO_X}" y="{y}" font-family="{FONT}" font-size="13" '
-                       f'fill="{MUTED}">{esc(key)}</text>')
+                       f'fill="{t["muted"]}">{esc(key)}</text>')
         if val:
             out.append(f'<text x="{INFO_X + 92}" y="{y}" font-family="{FONT}" font-size="13" '
-                       f'fill="{TEXT}">{esc(val)}</text>')
+                       f'fill="{t["text"]}">{esc(val)}</text>')
         y += INFO_STEP
 
-    for i, color in enumerate(PALETTE):
-        out.append(f'<rect x="{ART_X + i * 22}" y="{PALETTE_Y}" width="16" height="16" '
-                   f'rx="3" fill="{color}"/>')
+    # 色板
+    for i, color in enumerate(t["swatch"]):
+        out.append(f'<rect x="{ART_X + i * 24}" y="{PALETTE_Y}" width="17" height="17" '
+                   f'rx="5" fill="{color}"/>')
 
-    out.append(f'<text x="{W - MARGIN}" y="{H - 24}" text-anchor="end" font-family="{FONT}" '
-               f'font-size="12" fill="{MUTED}">updated {UPDATED}</text>')
+    out.append(f'<text x="{W - MARGIN}" y="{H - 26}" text-anchor="end" font-family="{FONT}" '
+               f'font-size="12" fill="{t["updated"]}">updated {UPDATED}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -140,11 +170,10 @@ def main():
     font_css = font_face(400, HERE / "fonts" / "plex-mono-400.woff2") + \
                font_face(600, HERE / "fonts" / "plex-mono-600.woff2")
     ASSETS.mkdir(exist_ok=True)
-    svg = build(font_css)
-    (ASSETS / "card-dark.svg").write_text(svg, encoding="utf-8")
-    p = ASSETS / "card-dark.svg"
-    print(f"card-dark.svg {p.stat().st_size / 1024:.1f} KB  {W}x{H}  "
-          f"rects={svg.count('<rect x=')}")
+    for theme in ("light", "dark"):
+        p = ASSETS / f"card-{theme}.svg"
+        p.write_text(build(theme, font_css), encoding="utf-8")
+        print(f"{p.name} {p.stat().st_size / 1024:.1f} KB  {W}x{H}")
 
 
 if __name__ == "__main__":
