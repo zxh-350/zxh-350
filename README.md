@@ -1,5 +1,5 @@
-﻿<p align="center">
-  <img src="./assets/fries-card.png" width="132" alt="薯条 mascot" />
+<p align="center">
+  <img src="./assets/card-dark.svg" width="94%" alt="zxh_fries@github — neofetch：ASCII 薯条形象，计算机科学与技术大二，在写并发实验与算法复盘" />
 </p>
 
 <h3 align="center">zxh_fries</h3>
@@ -14,10 +14,6 @@
   <a href="https://zxh-350.github.io/my-portfolio/projects/">作品</a> ·
   <a href="https://zxh-350.github.io/my-portfolio/notes/">笔记</a> ·
   <a href="https://github.com/zxh-350?tab=repositories">仓库</a>
-</p>
-
-<p align="center">
-  <img src="./assets/card-dark.svg" width="88%" alt="zxh_fries：计算机科学与技术大二；在写并发实验的记录与复现、算法复盘；项目 concurrency-lab / cpp-thread-pool / algo-lens / ci-pi-demo；5 篇笔记" />
 </p>
 
 ## 作品
@@ -46,3 +42,7 @@
 ## 在写
 
 并发组件的边界用例；算法复盘按题补，不保证频率。
+
+---
+
+<sub>卡片由 <code>scripts/build_card.py</code> 生成：ASCII 形象、字体和数据都在仓库里，数字每天由 Actions 刷新。</sub>
