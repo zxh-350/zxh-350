@@ -123,9 +123,9 @@ def build(theme_name, font_css):
         ("Uptime", "2025 起"),
         ("Shell", "pwsh / bash"),
         ("Kernel", "C++17 · 算法"),
-        ("Focus", "并发 · 图论 · AI 应用"),
-        ("Projects", "concurrency-lab, cpp-thread-pool,"),
-        ("", "algo-lens, ci-pi-demo"),
+        ("Focus", "AI Agent 工作流 · 并发 · 图论"),
+        ("Projects", "contract-archive-workflow,"),
+        ("", "sku-media-pipeline, concurrency-lab"),
         ("Writing", f"{STATS['notes']} 篇算法复盘"),
         ("GitHub", f"{STATS['repos']} repos · {STATS['stars']} stars · "
                    f"{STATS['followers']} followers"),
