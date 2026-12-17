@@ -124,9 +124,9 @@ def build(theme_name, font_css):
         ("Shell", "pwsh / bash"),
         ("Kernel", "C++17 · 算法"),
         ("Focus", "AI Agent 工作流 · 并发 · 图论"),
-        ("Projects", "contract-archive-workflow,"),
+        ("Projects", "contract-archive-workflow, csp-solver,"),
         ("", "sku-media-pipeline, concurrency-lab"),
-        ("Writing", f"{STATS['notes']} 篇算法复盘"),
+        ("Writing", f"{STATS['notes']} 篇算法复盘 · CSAPP 专栏"),
         ("GitHub", f"{STATS['repos']} repos · {STATS['stars']} stars · "
                    f"{STATS['followers']} followers"),
         ("Contact", "github.com/zxh-350"),

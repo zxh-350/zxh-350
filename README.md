@@ -16,7 +16,8 @@
   <a href="https://zxh-350.github.io/my-portfolio/">个人站</a> ·
   <a href="https://zxh-350.github.io/my-portfolio/projects/">项目</a> ·
   <a href="https://zxh-350.github.io/my-portfolio/notes/">算法复盘</a> ·
-  <a href="mailto:zhangxiaohuan350@qq.com">邮箱</a>
+  <a href="https://zxh-350.github.io/my-portfolio/os/">系统专栏</a> ·
+  <a href="https://zxh-350.github.io/my-portfolio/#contact">联系</a>
 </p>
 
 ## AI Agent 与工作流工程
@@ -35,10 +36,11 @@
 - **Human-in-the-Loop**：低置信度与规则冲突的条目进 `pending_review` 队列，最终结论由人点击确认。
 - **Offline Eval**：两个仓库都有独立的评测脚本，跑合成基准出准确率 / 召回率，改动前后可比。
 
-## 系统、并发与可视化工具
+## 系统、约束求解、并发与可视化工具
 
 | 项目 | 做什么 | 可核对的部分 |
 | --- | --- | --- |
+| [多岗位排班约束求解与回归校验](https://zxh-350.github.io/my-portfolio/projects/csp-shift-scheduler/) | 77 人 × 3 类岗位 × 17 周脱敏排班工具；13 条规则拆为 CSP 硬约束与公平性评分，MRV 回溯剪枝 | 单周耗时 2–3h → 分钟级 · 独立回归校验 0 硬约束冲突 · 18 版迭代 |
 | [并发实验：从崩溃到 97% CPU](https://zxh-350.github.io/my-portfolio/projects/concurrency-lab/) | 两个线程共享一个 deque 的逐步排错实验；报错原文与采样数据都留着 | 8 次跑崩 6 次 · TSan 12 条警告 → 0 条 · 忙等线程 CPU 97.5% |
 | [C++17 线程池与阻塞队列](https://zxh-350.github.io/my-portfolio/projects/cpp-thread-pool/) | 有界阻塞队列 + 由它搭出的线程池；锁、条件变量手写，关闭语义与背压各自处理 | 10 组单元测试 · ThreadSanitizer 无报告 · 串并行结果一致性校验 |
 | [销量回归与预测区间](https://zxh-350.github.io/my-portfolio/projects/ci-pi-demo/) | 40 商品 × 26 周面板回归，区分 CI / PI 并补残差诊断 | CI 宽 11.25 · PI 宽 148.24 · 残差诊断三联图 |
@@ -47,7 +49,7 @@
 ## 工程栈
 
 - **AI / Agent Workflow**：Python、FastAPI、Ollama / DeepSeek、Pydantic / JSON Schema、OCR、规则护栏、离线评测
-- **系统与前端**：C++17（并发、CMake、TSan）、TypeScript、React、Astro、FFmpeg
+- **系统与前端**：C++17（并发、CMake、TSan）、CSP 搜索剪枝、TypeScript、React、Astro、FFmpeg
 
 ## 最近的算法复盘
 
